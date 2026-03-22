@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Do you love me?</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    background: url("background.gif") center center / cover no-repeat;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+/* Question GIF */
+#questionImg {
+    width: 90%;
+    max-width: 420px;
+    margin-bottom: 25px;
+}
+
+/* Buttons */
+.buttons {
+    display: flex;
+    gap: 20px;
+}
+
+/* Button style */
+button {
+    padding: 14px 30px;
+    font-size: 18px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#yesBtn {
+    background: #22c55e;
+    color: white;
+}
+
+#noBtn {
+    background: #ef4444;
+    color: white;
+}
+
+/* YES screen */
+#yesScreen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    background: rgba(0,0,0,0.7);
+}
+
+/* YES image */
+#loveImage {
+    width: 80%;
+    max-width: 420px;
+    animation: pop 0.4s ease;
+}
+
+/* Text under image */
+#loveText {
+    margin-top: 20px;
+    color: white;
+    font-size: 26px;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* Angry GIF full screen */
+#angryGif {
+    position: fixed;
+    width: 320px;
+    max-width: 80%;
+    opacity: 0;
+    transition: 0.3s;
+}
+
+/* Pop animation */
+@keyframes pop {
+    from {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Shake animation */
+.shake {
+    animation: shake 0.4s;
+}
+
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(8px); }
+    50% { transform: translateX(-8px); }
+    75% { transform: translateX(8px); }
+    100% { transform: translateX(0); }
+}
+</style>
+</head>
+
+<body>
+
+<img id="questionImg" src="love-question.gif">
+
+<div class="buttons">
+<button id="yesBtn">Yes</button>
+<button id="noBtn">No</button>
+</div>
+
+<!-- YES RESULT SCREEN -->
+<div id="yesScreen">
+<img id="loveImage" src="yes-image.png">
+<div id="loveText">Here take it baby girl ❤️</div>
+</div>
+
+<img id="angryGif" src="angry.gif">
+
+<audio id="noSound" src="no-sound.mp3"></audio>
+<audio id="yesSound" src="yes-sound.mp3"></audio>
+
+<script>
+let noClicks = 0;
+
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const angryGif = document.getElementById("angryGif");
+const yesScreen = document.getElementById("yesScreen");
+
+const noSound = document.getElementById("noSound");
+const yesSound = document.getElementById("yesSound");
+
+/* YES CLICK */
+yesBtn.onclick = () => {
+
+    yesSound.currentTime = 0;
+    yesSound.play();
+
+    // hide everything
+    document.querySelector(".buttons").style.display = "none";
+    document.getElementById("questionImg").style.display = "none";
+
+    // show yes screen
+    yesScreen.style.display = "flex";
+};
+
+/* NO CLICK */
+noBtn.onclick = () => {
+
+    noClicks++;
+
+    noSound.currentTime = 0;
+    noSound.play();
+
+    document.body.classList.add("shake");
+
+    setTimeout(() => {
+        document.body.classList.remove("shake");
+    }, 400);
+
+    angryGif.style.opacity = "1";
+
+    setTimeout(() => {
+        angryGif.style.opacity = "0";
+    }, 900);
+
+    noBtn.style.opacity = 1 - (noClicks * 0.35);
+
+    if (noClicks >= 3) {
+        noBtn.style.display = "none";
+        yesBtn.style.transform = "scale(1.8)";
+    }
+};
+</script>
+
+</body>
+</html>
